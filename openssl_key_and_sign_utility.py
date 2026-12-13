@@ -3,11 +3,11 @@ import subprocess
 import customtkinter as ctk
 from tkinter import filedialog, messagebox
 
-# Set up CustomTkinter appearance
+
 ctk.set_appearance_mode("System")
 ctk.set_default_color_theme("blue")
 
-# Function to generate keys
+
 def generate_keys(private_key_dir, public_key_dir):
     try:
         if not private_key_dir or not public_key_dir:
@@ -45,7 +45,7 @@ def generate_keys(private_key_dir, public_key_dir):
         return str(e)
 
 
-# Function to sign a file
+
 def sign_file(file_to_sign, signature_file, private_key_file):
     try:
         if not file_to_sign or not signature_file or not private_key_file:
@@ -72,7 +72,7 @@ def sign_file(file_to_sign, signature_file, private_key_file):
         return str(e)
 
 
-# Function to verify a signature
+
 def verify_signature(public_key_file, signature_file_to_verify, file_to_verify):
     try:
         if not public_key_file or not signature_file_to_verify or not file_to_verify:
@@ -99,20 +99,20 @@ def verify_signature(public_key_file, signature_file_to_verify, file_to_verify):
         return False
 
 
-# Main App Window
+
 app = ctk.CTk()
 app.title("OpenSSL Key & Sign Utility")
 app.geometry("750x620")
 app.minsize(700, 580)
 
-# App Header / Description
+
 title_label = ctk.CTkLabel(app, text="OpenSSL Key & Sign Utility", font=ctk.CTkFont(size=22, weight="bold"))
 title_label.pack(padx=20, pady=(15, 5))
 
 subtitle_label = ctk.CTkLabel(app, text="Securely generate RSA key pairs, digitally sign assets, and verify cryptographic authenticity.", font=ctk.CTkFont(size=12), text_color=("gray10", "gray70"))
 subtitle_label.pack(padx=20, pady=(0, 15))
 
-# Tab View
+
 tabview = ctk.CTkTabview(app, width=710, height=480)
 tabview.pack(padx=20, pady=(0, 20), fill="both", expand=True)
 
@@ -120,11 +120,11 @@ tab_keys = tabview.add("1. Key Generation")
 tab_sign = tabview.add("2. File Signing")
 tab_verify = tabview.add("3. Verification")
 
-# --- Tab 1: Key Generation ---
+
 lbl_key_desc = ctk.CTkLabel(tab_keys, text="Generate an RSA private and public key pair using OpenSSL.", font=ctk.CTkFont(size=13))
 lbl_key_desc.pack(anchor="w", padx=20, pady=(15, 10))
 
-# Private Key Dir
+
 frame_priv_dir = ctk.CTkFrame(tab_keys, fg_color="transparent")
 frame_priv_dir.pack(fill="x", padx=20, pady=8)
 lbl_priv = ctk.CTkLabel(frame_priv_dir, text="Private Key Folder:", width=140, anchor="w")
@@ -139,7 +139,7 @@ def browse_priv_dir():
 btn_browse_priv = ctk.CTkButton(frame_priv_dir, text="Browse", width=90, command=browse_priv_dir)
 btn_browse_priv.pack(side="left")
 
-# Public Key Dir
+
 frame_pub_dir = ctk.CTkFrame(tab_keys, fg_color="transparent")
 frame_pub_dir.pack(fill="x", padx=20, pady=8)
 lbl_pub = ctk.CTkLabel(frame_pub_dir, text="Public Key Folder:", width=140, anchor="w")
@@ -163,15 +163,15 @@ def on_generate():
     else:
         messagebox.showerror("Error", f"Failed to generate keys:\n{res}")
 
-btn_gen = ctk.CTkButton(tab_keys, text="Generate RSA Keys", command=on_generate, fg_color="#2b8a3e", hover_color="#2b8a3e", height=38, font=ctk.CTkFont(size=14, weight="bold"))
+btn_gen = ctk.CTkButton(tab_keys, text="Generate RSA Keys", command=on_generate, fg_color="
 btn_gen.pack(anchor="center", pady=30)
 
 
-# --- Tab 2: File Signing ---
+
 lbl_sign_desc = ctk.CTkLabel(tab_sign, text="Sign any file using a private RSA key with SHA-256.", font=ctk.CTkFont(size=13))
 lbl_sign_desc.pack(anchor="w", padx=20, pady=(15, 10))
 
-# File to Sign
+
 frame_file_sign = ctk.CTkFrame(tab_sign, fg_color="transparent")
 frame_file_sign.pack(fill="x", padx=20, pady=8)
 lbl_fs = ctk.CTkLabel(frame_file_sign, text="File to Sign:", width=140, anchor="w")
@@ -186,7 +186,7 @@ def browse_file_sign():
 btn_browse_fs = ctk.CTkButton(frame_file_sign, text="Browse", width=90, command=browse_file_sign)
 btn_browse_fs.pack(side="left")
 
-# Private Key File
+
 frame_priv_key_file = ctk.CTkFrame(tab_sign, fg_color="transparent")
 frame_priv_key_file.pack(fill="x", padx=20, pady=8)
 lbl_pkf = ctk.CTkLabel(frame_priv_key_file, text="Private Key File:", width=140, anchor="w")
@@ -201,7 +201,7 @@ def browse_priv_key_file():
 btn_browse_pkf = ctk.CTkButton(frame_priv_key_file, text="Browse", width=90, command=browse_priv_key_file)
 btn_browse_pkf.pack(side="left")
 
-# Signature Output File
+
 frame_sig_out = ctk.CTkFrame(tab_sign, fg_color="transparent")
 frame_sig_out.pack(fill="x", padx=20, pady=8)
 lbl_so = ctk.CTkLabel(frame_sig_out, text="Save Signature As:", width=140, anchor="w")
@@ -226,15 +226,15 @@ def on_sign():
     else:
         messagebox.showerror("Error", f"Failed to sign file:\n{res}")
 
-btn_sign_action = ctk.CTkButton(tab_sign, text="Sign File", command=on_sign, fg_color="#1864ab", hover_color="#1864ab", height=38, font=ctk.CTkFont(size=14, weight="bold"))
+btn_sign_action = ctk.CTkButton(tab_sign, text="Sign File", command=on_sign, fg_color="
 btn_sign_action.pack(anchor="center", pady=20)
 
 
-# --- Tab 3: Signature Verification ---
+
 lbl_ver_desc = ctk.CTkLabel(tab_verify, text="Verify digital signature authenticity using a public RSA key.", font=ctk.CTkFont(size=13))
 lbl_ver_desc.pack(anchor="w", padx=20, pady=(15, 10))
 
-# File to Verify
+
 frame_file_ver = ctk.CTkFrame(tab_verify, fg_color="transparent")
 frame_file_ver.pack(fill="x", padx=20, pady=6)
 lbl_fv = ctk.CTkLabel(frame_file_ver, text="Target File:", width=140, anchor="w")
@@ -249,7 +249,7 @@ def browse_file_ver():
 btn_browse_fv = ctk.CTkButton(frame_file_ver, text="Browse", width=90, command=browse_file_ver)
 btn_browse_fv.pack(side="left")
 
-# Signature File to Verify
+
 frame_sig_ver = ctk.CTkFrame(tab_verify, fg_color="transparent")
 frame_sig_ver.pack(fill="x", padx=20, pady=6)
 lbl_sv = ctk.CTkLabel(frame_sig_ver, text="Signature File:", width=140, anchor="w")
@@ -264,7 +264,7 @@ def browse_sig_ver():
 btn_browse_sv = ctk.CTkButton(frame_sig_ver, text="Browse", width=90, command=browse_sig_ver)
 btn_browse_sv.pack(side="left")
 
-# Public Key File
+
 frame_pub_key_file = ctk.CTkFrame(tab_verify, fg_color="transparent")
 frame_pub_key_file.pack(fill="x", padx=20, pady=6)
 lbl_pubkf = ctk.CTkLabel(frame_pub_key_file, text="Public Key File:", width=140, anchor="w")
@@ -289,10 +289,10 @@ def on_verify():
     else:
         messagebox.showwarning("Invalid", "Signature verification FAILED! The signature or file is invalid.")
 
-btn_ver_action = ctk.CTkButton(tab_verify, text="Verify Signature", command=on_verify, fg_color="#f08c00", hover_color="#f08c00", height=38, font=ctk.CTkFont(size=14, weight="bold"))
+btn_ver_action = ctk.CTkButton(tab_verify, text="Verify Signature", command=on_verify, fg_color="
 btn_ver_action.pack(anchor="center", pady=25)
 
 
-# Run application
+
 if __name__ == "__main__":
     app.mainloop()
